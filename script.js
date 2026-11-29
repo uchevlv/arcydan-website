@@ -66,7 +66,6 @@ function initializeGallery() {
     video.playsInline = true;
     video.controls = false;
     video.parentElement.classList.add("awaiting-playback");
-    loadRemainingImages().then(() => { video.preload = "auto"; });
     let visible = false;
     let attempt = 0;
     let sourceFailed = false;
@@ -125,52 +124,6 @@ function initializeGallery() {
         window.addEventListener("resize", check);
         check();
     }
-}
-
-async function loadRemainingImages() {
-    const hero = document.querySelector(".hero-photo img");
-    const images = [...document.querySelectorAll('img[loading="lazy"]')];
-
-    const observer = "IntersectionObserver" in window
-        ? new IntersectionObserver(entries => {
-            for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-                const image = entry.target;
-                image.fetchPriority = "high";
-                image.loading = "eager";
-                observer.unobserve(image);
-            }
-        })
-        : null;
-
-    const pending = images.map(image => {
-        observer?.observe(image);
-        return waitForImage(image).then(() => observer?.unobserve(image));
-    });
-
-    await waitForImage(hero);
-    images.forEach(image => {
-        if (image.loading === "lazy") {
-            image.fetchPriority = "low";
-            image.loading = "eager";
-        }
-    });
-    await Promise.all(pending);
-    observer?.disconnect();
-}
-
-function waitForImage(image) {
-    if (image.complete) return Promise.resolve();
-    return new Promise(resolve => {
-        function finish() {
-            image.removeEventListener("load", finish);
-            image.removeEventListener("error", finish);
-            resolve();
-        }
-
-        image.addEventListener("load", finish);
-        image.addEventListener("error", finish);
-    });
 }
 
 function initializeEntrances() {

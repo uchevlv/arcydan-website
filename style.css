@@ -170,7 +170,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
     .section.entering { animation: enter .9s ease both; }
-    @keyframes enter { from { transform: translateY(50px); } }
+    @keyframes enter { from { opacity: 0; transform: translateY(50px); } }
 }
 
 @media (prefers-reduced-motion: reduce) {
