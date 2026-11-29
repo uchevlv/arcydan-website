@@ -22,7 +22,7 @@ body {
 .hero {
     position: relative;
     min-height: 100vh;
-    background-image: url("arcydan.jpg");
+    background-image: url("arcydan.webp");
     background-size: cover;
     background-position: center 8%;
     background-repeat: no-repeat;
@@ -129,7 +129,7 @@ body {
     text-align: center;
     opacity: 0;
     transform: translateY(50px);
-    transition: all .9s ease;
+    transition: opacity .9s ease, transform .9s ease;
 }
 
 .section.show {
@@ -408,6 +408,24 @@ footer p {
 
     .gallery {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (width <= 768px) and (resolution <= 3dppx) {
+    .hero {
+        background-image: url("arcydan-mobile.webp");
+    }
+}
+
+@media (width <= 768px) and (resolution > 3dppx) {
+    .hero {
+        background-image: url("arcydan-tablet.webp");
+    }
+}
+
+@media (width > 768px) and (width <= 1200px) and (resolution <= 2dppx) {
+    .hero {
+        background-image: url("arcydan-tablet.webp");
     }
 }
 /* MOBILE MENU */
