@@ -1,42 +1,21 @@
-// =====================================
-// ARCYDAN OFFICIAL WEBSITE
-// Version 2.0
-// =====================================
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
 
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("show-menu");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-// ----------------------------
-// Fade in sections on scroll
-// ----------------------------
+    document.querySelectorAll("#nav-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("show-menu");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+}
 
 const sections = Array.from(document.querySelectorAll(".section"));
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            observer.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.15
-});
-
-sections.forEach((section) => {
-    observer.observe(section);
-});
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute("href"));
-        if (target) {
-            target.scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-    });
-});
-
 const navLinks = document.querySelectorAll(".navbar a");
 let sectionOffsets = [];
 let activeSection = "";
@@ -76,43 +55,89 @@ updateActiveSection();
 window.addEventListener("resize", updateSectionOffsets, { passive: true });
 window.addEventListener("scroll", scheduleActiveSectionUpdate, { passive: true });
 
+function initializeGallery() {
+    const video = document.querySelector(".gallery video");
+    const button = document.querySelector(".video-play");
+    const status = document.querySelector(".video-status");
+    if (!video || !button) return;
 
-// ----------------------------
-// Pause video when not visible
-// ----------------------------
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.controls = false;
+    video.parentElement.classList.add("awaiting-playback");
+    let visible = false;
+    let attempt = 0;
+    let sourceFailed = false;
 
-const galleryVideo = document.querySelector(".gallery video");
-
-if (galleryVideo) {
-    const videoObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                galleryVideo.play().catch(() => {});
-            } else {
-                galleryVideo.pause();
+    async function playPreview() {
+        const current = ++attempt;
+        status.textContent = "";
+        try {
+            if (sourceFailed || video.error) {
+                sourceFailed = false;
+                video.load();
             }
-        });
-    }, {
-        threshold: 0.4,
-        rootMargin: "200px 0px"
+            await video.play();
+        } catch (error) {
+            if (current !== attempt) return;
+            button.hidden = false;
+            if (error.name !== "NotAllowedError") {
+                status.textContent = "Preview unavailable. Tap to retry.";
+                console.warn("Gallery preview playback failed", error);
+            }
+        }
+    }
+
+    button.addEventListener("click", playPreview);
+    video.addEventListener("playing", () => {
+        video.parentElement.classList.remove("awaiting-playback");
+        button.hidden = true;
+        status.textContent = "";
+    });
+    video.querySelector("source").addEventListener("error", () => {
+        status.textContent = "Preview unavailable. Tap to retry.";
+        button.hidden = false;
+        console.warn("Gallery preview source failed to load");
+        sourceFailed = true;
     });
 
-    videoObserver.observe(galleryVideo);
+    function updateVisibility(inView) {
+        if (visible === inView) return;
+        visible = inView;
+        if (visible) {
+            playPreview();
+        } else {
+            ++attempt;
+            video.pause();
+        }
+    }
+
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => updateVisibility(entry.isIntersecting)).observe(video);
+    } else {
+        const check = () => {
+            const bounds = video.getBoundingClientRect();
+            updateVisibility(bounds.bottom > 0 && bounds.top < window.innerHeight);
+        };
+        window.addEventListener("scroll", check, { passive: true });
+        window.addEventListener("resize", check);
+        check();
+    }
 }
 
-const menuToggle = document.getElementById("menu-toggle");
-const navMenu = document.getElementById("nav-menu");
-
-if (menuToggle && navMenu) {
-    menuToggle.addEventListener("click", () => {
-        const isOpen = navMenu.classList.toggle("show-menu");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
+function initializeEntrances() {
+    if (!("IntersectionObserver" in window) ||
+        !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("entering");
+            observer.unobserve(entry.target);
+        }
     });
-
-    document.querySelectorAll("#nav-menu a").forEach((link) => {
-        link.addEventListener("click", () => {
-            navMenu.classList.remove("show-menu");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
-    });
+    sections.forEach(section => observer.observe(section));
 }
+
+initializeGallery();
+initializeEntrances();
