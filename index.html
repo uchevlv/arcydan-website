@@ -7,12 +7,11 @@
     <title>Arcydan</title>
 
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="style.css?v=42e0290cddc5">
+    <link rel="stylesheet" href="style.css?v=a841d045aad3">
 </head>
 
 <body>
 
-    <!-- HERO -->
     <header class="hero">
         <picture class="hero-photo">
             <source media="(max-width: 480px)" type="image/webp" srcset="media/hero-960.webp">
@@ -20,20 +19,20 @@
             <img src="arcydan.jpg" alt="" width="4095" height="6143" fetchpriority="high" decoding="async">
         </picture>
 
-        <nav class="navbar">
-    <div class="logo">ARCYDAN</div>
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="logo">ARCYDAN</div>
 
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="nav-menu" aria-expanded="false">
-        <svg aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
-    </button>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="nav-menu" aria-expanded="false">
+                <svg aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
+            </button>
 
-    <ul id="nav-menu">
-        <li><a href="#story">About</a></li>
-        <li><a href="#music">Music</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#booking">Contact</a></li>
-    </ul>
-</nav>
+            <ul id="nav-menu">
+                <li><a href="#story">About</a></li>
+                <li><a href="#music">Music</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#booking">Contact</a></li>
+            </ul>
+        </nav>
 
         <div class="hero-content">
             <p class="tagline">"Every melody tells a story."</p>
@@ -51,112 +50,108 @@
 
     </header>
 
-    <!-- STORY -->
-    <section id="story" class="section story">
-        <p>
-            Arcydan is a musical artist whose sound blends emotion, creativity,
-            and authentic storytelling. Every melody reflects passion, purpose,
-            and a desire to connect with listeners through timeless music.
-        </p>
-    </section>
+    <main>
+        <section id="story" class="section story">
+            <p>
+                Arcydan is a musical artist whose sound blends emotion, creativity,
+                and authentic storytelling. Every melody reflects passion, purpose,
+                and a desire to connect with listeners through timeless music.
+            </p>
+        </section>
 
-    <!-- MUSIC -->
-    <section id="music" class="section music">
+        <section id="music" class="section music">
 
-        <h2>Latest Releases</h2>
+            <h2>Latest Releases</h2>
 
-        <div class="music-grid">
+            <div class="music-grid">
 
-            <a href="https://ffm.to/latelyep" class="music-card music-card-link" target="_blank" rel="noopener noreferrer">
-                <div class="music-cover">
-                    <img src="music/lately-ep-cover.jpg" alt="Lately EP Cover" width="1440" height="1299" loading="lazy" decoding="async">
-                </div>
+                <a href="https://ffm.to/latelyep" class="music-card" target="_blank" rel="noopener noreferrer">
+                    <div class="music-cover">
+                        <img src="music/lately-ep-cover.jpg" alt="Lately EP Cover" width="1440" height="1299" fetchpriority="low" decoding="async">
+                    </div>
 
-                <div class="music-card-content">
-                    <h3>Lately EP</h3>
-                    <span>Stream the EP →</span>
-                </div>
-            </a>
+                    <div class="music-card-content">
+                        <h3>Lately EP</h3>
+                        <span>Stream the EP →</span>
+                    </div>
+                </a>
 
-            <a href="https://ffm.to/my-darling-3aub" class="music-card music-card-link" target="_blank" rel="noopener noreferrer">
-                <div class="music-cover">
-                    <img src="music/my-darling-cover.jpg" alt="My Darling Single Cover" width="640" height="640" loading="lazy" decoding="async">
-                </div>
+                <a href="https://ffm.to/my-darling-3aub" class="music-card" target="_blank" rel="noopener noreferrer">
+                    <div class="music-cover">
+                        <img src="music/my-darling-cover.jpg" alt="My Darling Single Cover" width="640" height="640" fetchpriority="low" decoding="async">
+                    </div>
 
-                <div class="music-card-content">
-                    <h3>My Darling</h3>
-                    <span>Stream the single →</span>
-                </div>
-            </a>
+                    <div class="music-card-content">
+                        <h3>My Darling</h3>
+                        <span>Stream the single →</span>
+                    </div>
+                </a>
 
-        </div>
-
-    </section>
-
-    <!-- GALLERY -->
-    <section id="gallery" class="section gallery-section">
-
-        <h2>Gallery</h2>
-
-        <div class="gallery">
-
-            <div class="gallery-item">
-                <video controls muted loop playsinline preload="none" poster="media/video-poster.webp" width="1080" height="1920">
-                    <source src="media/video-faststart.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <button class="video-play" type="button" hidden>Play preview</button>
-                <span class="video-status" role="status"></span>
             </div>
 
-            <div class="gallery-item">
-                <img src="media/photo1.webp" alt="Arcydan Photo 1" width="2560" height="3840" loading="lazy" decoding="async">
+        </section>
+
+        <section id="gallery" class="section gallery-section">
+
+            <h2>Gallery</h2>
+
+            <div class="gallery">
+
+                <div class="gallery-item">
+                    <video autoplay muted loop playsinline tabindex="0" aria-label="Arcydan gallery video" poster="media/video-poster.webp" width="1080" height="1920">
+                        <source src="media/video-faststart.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/photo1.webp" alt="Arcydan Photo 1" width="2560" height="3840" fetchpriority="low" decoding="async">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/photo2.webp" alt="Arcydan Photo 2" width="2560" height="3840" fetchpriority="low" decoding="async">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="media/photo3.webp" alt="Arcydan Photo 3" width="2560" height="3840" fetchpriority="low" decoding="async">
+                </div>
+
             </div>
 
-            <div class="gallery-item">
-                <img src="media/photo2.webp" alt="Arcydan Photo 2" width="2560" height="3840" loading="lazy" decoding="async">
+        </section>
+
+        <section id="booking" class="section booking">
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/arcydan_?igsh=MWZrZ2pod2RwZjZtZw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+                </a>
+
+                <a href="https://www.tiktok.com/@arcydan?_r=1&amp;_t=ZS-97cTTlO9FVw" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                    <svg aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                </a>
             </div>
 
-            <div class="gallery-item">
-                <img src="media/photo3.webp" alt="Arcydan Photo 3" width="2560" height="3840" loading="lazy" decoding="async">
-            </div>
+            <h2>Bookings</h2>
 
-        </div>
+            <p>
+                For bookings, collaborations and media enquiries.
+            </p>
 
-    </section>
-
-    <!-- BOOKING -->
-    <section id="booking" class="section booking">
-
-        <div class="social-links">
-            <a href="https://www.instagram.com/arcydan_?igsh=MWZrZ2pod2RwZjZtZw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <svg aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+            <a href="mailto:o630dhub@gmail.com?subject=Booking%20Enquiry" class="btn">
+                Contact
             </a>
 
-            <a href="https://www.tiktok.com/@arcydan?_r=1&_t=ZS-97cTTlO9FVw" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                <svg aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc. --><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
-            </a>
-        </div>
+        </section>
 
-        <h2>Bookings</h2>
+    </main>
 
-        <p>
-            For bookings, collaborations and media enquiries.
-        </p>
-
-        <a href="mailto:o630dhub@gmail.com?subject=Booking%20Enquiry" class="btn">
-            Contact
-        </a>
-
-    </section>
-
-    <!-- FOOTER -->
     <footer>
         <h3>ARCYDAN</h3>
         <p>© 2026 Official Artist Website</p>
     </footer>
 
-    <script src="script.js?v=c55d16c90af1" defer></script>
+    <script src="script.js?v=ffe3a245109d" defer></script>
 
 </body>
 
